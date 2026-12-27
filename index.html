@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسار — نبني لمحلك مساره على النت</title>
+<meta name="description" content="مسار: مواقع خاصة للكافيهات والمطاعم والمحلات. منيو، أوقات، واتساب ولوكيشن بضغطة. نموذجك الأول مجاني.">
+<meta property="og:title" content="مسار — موقع خاص لمحلك">
+<meta property="og:description" content="منيو واضح، أوقات، واتساب ولوكيشن… بضغطة وحدة. نموذجك الأول مجاني.">
+<meta property="og:image" content="https://masarwebsa.github.io/masar-og.jpg">
+<meta property="og:url" content="https://masarwebsa.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070d1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2313254a'/%3E%3Ccircle cx='74' cy='26' r='10' fill='%2322d38f'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070d1c;--bg2:#0c1530;--panel:#101b3a;--line:rgba(255,255,255,.09);--ink:#eef2fb;--soft:#93a0bf;--g:#22d38f;--g2:#0f8f63;--navy:#13254a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",-apple-system,"SF Arabic","Geeza Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.sec{padding-block:clamp(64px,10vw,130px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--g);font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:14px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.h2{font-size:clamp(32px,5.6vw,60px)}
+.lead{color:var(--soft);font-size:clamp(17px,2vw,20px);max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:14px;font-weight:700;font-size:16px;background:var(--g);color:#04291b;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,211,143,.35)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.line:hover{border-color:rgba(255,255,255,.3);box-shadow:none}
+.btn:focus-visible{outline:3px solid #9fe1cb;outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(7,13,28,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+.brand svg{width:34px;height:34px}
+.nl{display:flex;gap:26px;font-size:15px;color:var(--soft)}
+.nl a:hover{color:var(--ink)}
+@media(max-width:760px){.nl{display:none}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding-top:90px;overflow:hidden}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);opacity:.6}
+.glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(34,211,143,.16),transparent 60%);top:-20vmax;left:-15vmax;pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(46px,10vw,118px);font-weight:700;line-height:1.02}
+.hero h1 .g{color:var(--g)}
+.hero .lead{margin:26px 0 34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.path{position:absolute;inset:0;pointer-events:none}
+.path path{fill:none;stroke:url(#pg);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+.path circle{fill:var(--g);opacity:0;animation:pop .5s 2.5s forwards;filter:drop-shadow(0 0 14px var(--g))}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+.path circle{transform-origin:center;transform-box:fill-box}
+.stats{display:flex;gap:clamp(22px,5vw,56px);margin-top:56px;flex-wrap:wrap}
+.stats b{display:block;font-size:clamp(26px,4vw,36px);color:var(--ink)}
+.stats span{color:var(--soft);font-size:14px}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;direction:ltr;padding:22px 0;background:var(--bg2)}
+.marq .t{display:flex;gap:0;width:max-content;direction:ltr;will-change:transform;-webkit-animation:mq 26s linear infinite;animation:mq 26s linear infinite;font-size:clamp(20px,3vw,28px);font-weight:600;color:#5d6a8c}
+.marq .t span{display:flex;align-items:center;gap:44px;padding-inline-end:44px;white-space:nowrap;direction:rtl}
+.marq .t span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--g)}
+@-webkit-keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* problem */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.vs{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row div{padding:16px 18px;font-size:15px}
+.row .bad{color:#8b95b0;background:rgba(255,255,255,.02);text-decoration:line-through;text-decoration-color:rgba(255,90,90,.6)}
+.row .good{background:rgba(34,211,143,.07);color:var(--ink);border-right:1px solid var(--line)}
+.row .good::before{content:"✓ ";color:var(--g);font-weight:700}
+.vs-h{display:grid;grid-template-columns:1fr 1fr;font-size:13px;color:var(--soft);padding-inline:18px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
+.b{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.b h3{font-size:22px;margin-bottom:8px}
+.b p{margin:0;color:var(--soft);font-size:15.5px}
+.b1{grid-column:span 4;min-height:300px}
+.b2{grid-column:span 2}
+.b3,.b4,.b5{grid-column:span 2}
+@media(max-width:860px){.bento{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5{grid-column:auto}}
+.num{position:absolute;left:24px;top:20px;font-size:13px;color:#4c5a7e;font-weight:600}
+.mini{position:absolute;left:28px;bottom:-30px;width:210px;background:#fff;border-radius:22px 22px 0 0;padding:10px;color:#1b1b1b;box-shadow:0 -10px 40px rgba(0,0,0,.4);transform:rotate(-4deg)}
+.mini .h{background:#7d1322;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:15px}
+.mini .r{display:flex;justify-content:space-between;font-size:12px;padding:8px 6px;border-bottom:1px solid #eee}
+.mini .r b{color:#7d1322}
+@media(max-width:860px){.b1{min-height:0;padding-bottom:0}.mini{position:relative;left:auto;bottom:auto;margin:22px auto -8px;transform:rotate(-3deg)}}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(34,211,143,.12);color:var(--g);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--g);animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.25}}
+.wa{display:inline-flex;margin-top:16px;background:var(--g);color:#04291b;padding:8px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.sw{display:flex;gap:8px;margin-top:16px}
+.sw i{width:30px;height:30px;border-radius:9px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line);border-radius:26px;padding:30px 26px;background:var(--bg2);display:flex;flex-direction:column;position:relative}
+.plan.hot{background:linear-gradient(180deg,#0f2a2a,#0b1a2e);border-color:rgba(34,211,143,.55);box-shadow:0 0 0 1px rgba(34,211,143,.25),0 30px 70px -20px rgba(34,211,143,.3)}
+.tag{position:absolute;top:-14px;right:26px;background:var(--g);color:#04291b;font-size:13px;font-weight:700;padding:4px 14px;border-radius:99px}
+.plan h3{font-size:22px}
+.plan .w{color:var(--soft);font-size:14px;margin-top:4px}
+.pr{display:flex;align-items:baseline;gap:8px;margin:22px 0 6px}
+.pr b{font-size:58px;line-height:1;font-weight:700}
+.pr span{color:var(--soft)}
+.plan ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:11px;flex:1;font-size:15.5px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:rgba(34,211,143,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%2322d38f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan .btn{width:100%}
+.care{margin-top:18px;border:1px dashed rgba(255,255,255,.18);border-radius:20px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.care b{font-size:26px}
+.care span{color:var(--soft)}
+.free{margin-top:18px;text-align:center;color:var(--g);font-weight:600}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;position:relative}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:26px}}
+.st{padding-inline:6px 22px;position:relative}
+.st .n{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg2);font-weight:700;font-size:20px;color:var(--g);margin-bottom:18px;position:relative;z-index:1}
+.st h3{font-size:19px;margin-bottom:6px}
+.st p{margin:0;color:var(--soft);font-size:15px}
+.steps::before{content:"";position:absolute;top:27px;right:30px;left:30px;height:1px;background:linear-gradient(90deg,var(--g),transparent);opacity:.5}
+@media(max-width:860px){.steps::before{display:none}}
+/* work */
+.work{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:44px}
+@media(max-width:860px){.work{grid-template-columns:1fr}}
+.wk{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.wk .art{aspect-ratio:16/10;display:grid;place-items:center;font-size:clamp(30px,5vw,46px);font-weight:700}
+.wk .meta{padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.wk .meta span{color:var(--soft);font-size:14px}
+.wk.next .art{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.03) 14px 28px);color:#3c4a6e;border-bottom:1px dashed var(--line)}
+.work3{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+@media(max-width:700px){.work3{grid-template-columns:1fr}}
+.wk .art{flex-direction:column;gap:6px;text-align:center}
+.wk .art em{font-style:normal;font-size:15px;font-weight:400;opacity:.75}
+.lbl{font-size:12px!important;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+/* final */
+.final{text-align:center;position:relative;overflow:hidden}
+.final .glow{left:50%;top:50%;transform:translate(-50%,-50%)}
+.final h2{font-size:clamp(38px,8vw,92px);position:relative}
+.final .lead{margin:20px auto 34px;position:relative}
+.final .cta{justify-content:center;position:relative}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fab{position:fixed;bottom:18px;left:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 10px 30px rgba(34,211,143,.45)}
+.fab svg{width:28px;height:28px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.b,.plan,.wk{--mx:50%;--my:0%}
+.b::after,.plan::after,.wk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,211,143,.13),transparent 45%);opacity:0;transition:opacity .35s}
+.b:hover::after,.plan:hover::after,.wk:hover::after,.b.lit::after,.plan.lit::after,.wk.lit::after{opacity:1}
+.wk{position:relative}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #0b7a52,0 8px 18px rgba(34,211,143,.25);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0b7a52,0 12px 26px rgba(34,211,143,.35)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 #0b7a52,0 2px 6px rgba(34,211,143,.2)}
+.btn.line{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 0 rgba(255,255,255,.08)}
+.btn.line:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 0 rgba(255,255,255,.12)}
+.btn.line:active{transform:translateY(4px);box-shadow:none}
+.tilt{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero h1 .g{background:linear-gradient(90deg,#22d38f,#7cf0c4,#22d38f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.marq .t{animation:mq 40s linear infinite!important}.path path{stroke-dashoffset:0}.path circle{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="مسار">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><mask id="mk"><rect x="-50" y="-50" width="1100" height="1100" fill="#fff"/><path d="M-60 805 C 180 500, 520 470, 700 300 L 752 345 C 600 560, 300 640, 232 1060 L -60 1060 Z" fill="#000"/><circle cx="786" cy="225" r="123" fill="#000"/></mask></defs><rect width="1000" height="1000" rx="140" fill="#2a4280" mask="url(#mk)"/><circle cx="786" cy="225" r="72" fill="#22d38f"/></svg>
+    مسار
+  </a>
+  <div class="nl"><a href="#why">ليش مسار</a><a href="#features">المميزات</a><a href="#prices">الأسعار</a><a href="#work">نماذجنا</a></div>
+  <a class="btn" href="#contact" style="min-height:42px;padding:0 18px;font-size:14px;border-radius:12px">ابدأ مجاناً</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <svg class="path" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#22d38f" stop-opacity="0"/><stop offset=".5" stop-color="#22d38f" stop-opacity=".35"/><stop offset="1" stop-color="#22d38f"/></linearGradient></defs>
+    <path pathLength="1" d="M-40 760 C 220 600, 360 700, 560 520 S 900 260, 1060 150"/>
+    <circle cx="1060" cy="150" r="12"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">مواقع للكافيهات والمطاعم والمحلات</div>
+    <h1>محلك يستاهل<br><span class="g">موقع خاص فيه.</span></h1>
+    <p class="lead">نبني لك صفحة سريعة بهويتك: منيو بالأسعار، أوقات الدوام، زر واتساب ولوكيشن. زبونك يوصل لكل شي بضغطة، بدون PDF ولا روابط غريبة.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">اطلب نموذجك المجاني ←</a>
+      <a class="btn line" href="#prices">شوف الأسعار</a>
+    </div>
+    <div class="stats">
+      <div><b>مجاناً</b><span>النموذج الأول</span></div>
+      <div><b>خلال أيام</b><span>من الرسالة للتسليم</span></div>
+      <div><b>من 199 ر.س</b><span>دفعة وحدة</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="t">
+  <span>كافيهات</span><span>مطاعم</span><span>محامص</span><span>حلويات</span><span>مخابز</span><span>عربات قهوة</span><span>صالونات</span><span>متاجر</span>
+  <span>كافيهات</span><span>مطاعم</span><span>محامص</span><span>حلويات</span><span>مخابز</span><span>عربات قهوة</span><span>صالونات</span><span>متاجر</span>
+</div></div>
+
+<section class="sec" id="why"><div class="wrap split">
+  <div class="rv">
+    <div class="kicker">المشكلة</div>
+    <h2 class="h2">زبونك يدوّر عليك…<br>ويلقى PDF.</h2>
+    <p class="lead" style="margin-top:18px">أغلب المحلات تعتمد على صور منيو أو صفحة روابط عامة. الزبون يتعب، يطلع، ويروح لغيرك. مسار يحل هذا بصفحة وحدة مصممة لجوال زبونك.</p>
+  </div>
+  <div class="vs rv">
+    <div class="vs-h"><span>مع مسار</span><span>بدون</span></div>
+    <div class="row"><div class="good">يتصفح المنيو بضغطة</div><div class="bad">يكبّر PDF بأصابعه</div></div>
+    <div class="row"><div class="good">يفتح بثواني</div><div class="bad">تحميل بطيء</div></div>
+    <div class="row"><div class="good">يعرف إذا أنت مفتوح</div><div class="bad">يتصل يسأل</div></div>
+    <div class="row"><div class="good">بشعارك وألوانك</div><div class="bad">قالب يشبه الكل</div></div>
+    <div class="row"><div class="good">يطلب بالواتساب مباشرة</div><div class="bad">يدوّر على رقمك</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="features" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="kicker">المميزات</div><h2 class="h2">كل اللي يحتاجه زبونك.<br>ولا شي زيادة.</h2></div>
+  <div class="bento">
+    <div class="b b1 rv"><span class="num">01</span><h3>منيو يتصفح بسهولة</h3><p style="max-width:22em">تصنيفات واضحة، أسعار، ووصف لكل صنف. مصمم للجوال أولاً.</p>
+      <div class="mini"><div class="h">كافيه نخلة</div><div class="r">V60 إثيوبي<b>20</b></div><div class="r">قهوة اليوم<b>10</b></div><div class="r">ماتشا لاتيه<b>18</b></div><div class="r">تشيز كيك<b>28</b></div></div>
+    </div>
+    <div class="b b2 rv"><span class="num">02</span><h3>مفتوح الحين؟</h3><p>الأوقات تتحدث تلقائياً، والزبون يعرف حالة المحل فوراً.</p><span class="open"><i></i>مفتوح الآن</span></div>
+    <div class="b b3 rv"><span class="num">03</span><h3>طلب بالواتساب</h3><p>زر واحد يوصله لمحادثتك.</p><span class="wa">اطلب عبر واتساب</span></div>
+    <div class="b b4 rv"><span class="num">04</span><h3>بهويتك أنت</h3><p>شعارك وألوانك، مو قالب جاهز.</p><div class="sw"><i style="background:#7d1322"></i><i style="background:#2a1c16"></i><i style="background:#d9733a"></i><i style="background:#2c3b2a"></i></div></div>
+    <div class="b b5 rv"><span class="num">05</span><h3>باركود للطاولات</h3><p>الزبون يمسح ويشوف المنيو وهو جالس.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="prices" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="rv" style="text-align:center"><div class="kicker">الأسعار</div><h2 class="h2">دفعة وحدة. بدون مفاجآت.</h2><p class="lead" style="margin:16px auto 0">وتشوف نموذجك مجاناً قبل ما تدفع ريال.</p></div>
+  <div class="plans">
+    <div class="plan rv">
+      <h3>الأساسية</h3><div class="w">للمحلات اللي تبدأ</div>
+      <div class="pr"><b>199</b><span>ريال</span></div>
+      <ul><li>صفحة بالمنيو والأسعار</li><li>أوقات الدوام وحالة المحل</li><li>زر واتساب ولوكيشن</li><li>بشعارك وألوانك</li><li>رابط على مسار</li></ul>
+      <a class="btn line" href="#contact">اطلبها</a>
+    </div>
+    <div class="plan hot rv">
+      <span class="tag">الأكثر طلباً</span>
+      <h3>باقة مسار</h3><div class="w">الأنسب لأغلب المحلات</div>
+      <div class="pr"><b>349</b><span>ريال</span></div>
+      <ul><li>كل مميزات الأساسية</li><li>دومين باسم محلك</li><li>تصميم باركود للطاولات</li><li>معاينة الرابط في الواتساب</li><li>تعديلات مجانية أول شهر</li></ul>
+      <a class="btn" href="#contact">اطلبها</a>
+    </div>
+    <div class="plan rv">
+      <h3>الكاملة</h3><div class="w">للي يبي أكثر</div>
+      <div class="pr"><b>549</b><span>ريال</span></div>
+      <ul><li>كل مميزات باقة مسار</li><li>صور لأصناف المنيو</li><li>أقسام إضافية (عروض، حجوزات)</li><li>تصميم مخصص أكثر</li></ul>
+      <a class="btn line" href="#contact">اطلبها</a>
+    </div>
+  </div>
+  <div class="care rv"><div><b>39 ريال</b> <span>/ شهرياً · اختياري</span></div><span>صيانة وتعديلات مستمرة للمنيو والأسعار والأوقات</span></div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <div class="rv"><div class="kicker">كيف نشتغل</div><h2 class="h2">أربع خطوات، وموقعك جاهز.</h2></div>
+  <div class="steps">
+    <div class="st rv"><div class="n">1</div><h3>تراسلنا</h3><p>اسم المحل، المنيو، والشعار.</p></div>
+    <div class="st rv"><div class="n">2</div><h3>نموذج مجاني</h3><p>نجهزه بمنيوك وألوانك، تشوفه قبل الدفع.</p></div>
+    <div class="st rv"><div class="n">3</div><h3>تعتمد</h3><p>تطلب تعديلاتك، وتختار باقتك.</p></div>
+    <div class="st rv"><div class="n">4</div><h3>نسلّمك</h3><p>الرابط جاهز للبايو والباركود.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="work" style="padding-top:0"><div class="wrap">
+  <div class="rv"><div class="kicker">نماذج من تصاميمنا</div><h2 class="h2">كل محل، بهوية مختلفة.</h2><p class="lead" style="margin-top:14px">أمثلة على أنماط نقدر نسويها لمحلك. الأسماء هنا للعرض فقط.</p></div>
+  <div class="work3">
+    <a class="wk rv" href="#contact"><div class="art" style="background:linear-gradient(135deg,#3a2117,#1c0f0a);color:#e8cfa6"><span>كافيه نخلة</span><em>قهوة مختصة</em></div><div class="meta"><div><b>كافيه نخلة</b><br><span>نمط دافئ · بني ورملي</span></div><span class="lbl">نموذج تصميم</span></div></a>
+    <a class="wk rv" href="#contact"><div class="art" style="background:linear-gradient(135deg,#1f3a2c,#0d1d15);color:#d8ecd9"><span>مطعم سدرة</span><em>مشويات وأطباق بيتية</em></div><div class="meta"><div><b>مطعم سدرة</b><br><span>نمط فخم · أخضر وذهبي</span></div><span class="lbl">نموذج تصميم</span></div></a>
+    <a class="wk rv" href="#contact"><div class="art" style="background:linear-gradient(135deg,#2b1d3a,#140c1d);color:#f6dfe3"><span>غيمة</span><em>حلويات ومخبوزات</em></div><div class="meta"><div><b>غيمة</b><br><span>نمط ناعم · بنفسجي ووردي</span></div><span class="lbl">نموذج تصميم</span></div></a>
+    <a class="wk rv" href="#contact"><div class="art" style="background:linear-gradient(135deg,#3b2a12,#1a1206);color:#f3d9a4"><span>محمصة رمل</span><em>بن محمّص يومياً</em></div><div class="meta"><div><b>محمصة رمل</b><br><span>نمط كلاسيكي · كهرماني</span></div><span class="lbl">نموذج تصميم</span></div></a>
+  </div>
+</div></section>
+
+<section class="sec final" id="contact">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2>جاهز تشوف<br><span style="color:var(--g)">موقع محلك؟</span></h2>
+    <p class="lead">أرسل لنا اسم محلك، ونجهز لك نموذجك الأول مجاناً.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/966595564759?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D9%84%D9%85%D8%AD%D9%84%D9%8A">راسلنا على واتساب</a>
+      <a class="btn line" href="https://instagram.com/masarwebsa">إنستقرام</a>
+      <a class="btn line" href="https://www.tiktok.com/@masarweb">تيك توك</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 مسار</span><span>@masarwebsa</span></div></footer>
+
+<a class="fab" href="https://wa.me/966595564759" aria-label="راسلنا على واتساب"><svg viewBox="0 0 24 24" fill="#04291b"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.2 1.5z"/></svg></a>
+
+<script>
+const nav=document.getElementById('nav');
+const onS=()=>nav.classList.toggle('solid',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+const cards=document.querySelectorAll('.b,.plan,.wk');
+const setP=(el,x,y)=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(x-r.left)+'px');el.style.setProperty('--my',(y-r.top)+'px')};
+cards.forEach(el=>{
+  el.addEventListener('pointermove',e=>setP(el,e.clientX,e.clientY));
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];setP(el,t.clientX,t.clientY);el.classList.add('lit')},{passive:true});
+  el.addEventListener('touchend',()=>setTimeout(()=>el.classList.remove('lit'),500));
+});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const mini=document.querySelector('.mini');
+  if(mini){mini.classList.add('tilt');
+    addEventListener('pointermove',e=>{const dx=(e.clientX/innerWidth-.5)*10,dy=(e.clientY/innerHeight-.5)*8;mini.style.transform=`rotate(-4deg) translate(${dx}px,${dy}px)`},{passive:true});
+    const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){mini.style.transform='rotate(-3deg) translateY(0)'}}),{threshold:.3});mio.observe(mini);
+  }
+}
+</script>
+</body>
+</html>
